@@ -21,12 +21,12 @@ import { getMainDefinition } from "@apollo/client/utilities";
 import "./index.css";
 
 const httpLink = new HttpLink({
-  uri: "http://localhost:5070/graphql"
+  uri: import.meta.env.VITE_GRAPHQL_HTTP
 });
 
 const wsLink = new GraphQLWsLink(
   createClient({
-    url: "wss://localhost:5070/graphql"
+    url: import.meta.env.VITE_GRAPHQL_WS
   })
 );
 
